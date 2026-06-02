@@ -1,0 +1,1030 @@
+<style>
+:root {
+  /* Ces lignes disent au navigateur à quoi correspondent tes variables */
+  --font-sans: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f0f2f5;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #4a4a4a;
+  --color-border-primary: #0078d4;
+  --color-border-secondary: #d1d1d1;
+  --color-border-tertiary: #e1e1e1;
+  --border-radius-md: 4px;
+  --border-radius-lg: 8px;
+  
+  /* Couleurs pour les badges et callouts */
+  --color-background-info: #e7f3ff; --color-text-info: #0078d4;
+  --color-background-success: #dff6dd; --color-text-success: #107c10;
+  --color-background-warning: #fff4ce; --color-text-warning: #797671;
+  --color-background-danger: #fde7e9; --color-text-danger: #a4262c;
+}
+
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+
+.nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.5rem; }
+.nav-btn {
+  padding: 6px 14px; font-size: 13px; border: 0.5px solid var(--color-border-secondary);
+  border-radius: 20px; cursor: pointer; background: var(--color-background-primary);
+  color: var(--color-text-secondary); transition: all .15s;
+}
+.nav-btn:hover { background: var(--color-background-secondary); color: var(--color-text-primary); }
+.nav-btn.active { background: var(--color-background-primary); color: var(--color-text-primary); border-color: var(--color-border-primary); font-weight: 500; }
+
+.section { display: none; }
+.section.active { display: block; }
+
+.card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.card-title { font-size: 15px; font-weight: 500; margin-bottom: 0.75rem; color: var(--color-text-primary); }
+.card-sub { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+.grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 1rem; }
+
+.metric {
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 0.85rem 1rem;
+  text-align: center;
+}
+.metric-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 6px; }
+.metric-value { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+.metric-unit { font-size: 12px; color: var(--color-text-secondary); }
+.metric-sub { font-size: 11px; color: var(--color-text-tertiary); margin-top: 3px; }
+
+.badge {
+  display: inline-block; font-size: 11px; padding: 2px 8px;
+  border-radius: var(--border-radius-md); font-weight: 500;
+}
+.badge-info { background: var(--color-background-info); color: var(--color-text-info); }
+.badge-success { background: var(--color-background-success); color: var(--color-text-success); }
+.badge-warning { background: var(--color-background-warning); color: var(--color-text-warning); }
+.badge-danger { background: var(--color-background-danger); color: var(--color-text-danger); }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { font-weight: 500; text-align: left; padding: 8px 10px; border-bottom: 0.5px solid var(--color-border-secondary); color: var(--color-text-secondary); font-size: 12px; }
+td { padding: 8px 10px; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+.td-diamond { font-weight: 500; }
+
+.bar-container { margin-bottom: 6px; }
+.bar-label { display: flex; justify-content: space-between; margin-bottom: 3px; font-size: 12px; }
+.bar-track { height: 8px; background: var(--color-background-secondary); border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
+
+.bar-si   { background: #888780; }
+.bar-sic  { background: #185FA5; }
+.bar-gan  { background: #3B6D11; }
+.bar-ga2o3{ background: #BA7517; }
+.bar-diam { background: #533AB7; }
+.bar-aln  { background: #D4537E; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.leg-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--color-text-secondary); }
+.leg-dot { width: 10px; height: 10px; border-radius: 2px; }
+
+.tab-row { display: flex; gap: 6px; margin-bottom: 1rem; flex-wrap: wrap; }
+.tab-btn {
+  padding: 5px 12px; font-size: 12px; border: 0.5px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-md); cursor: pointer;
+  background: var(--color-background-secondary); color: var(--color-text-secondary);
+}
+.tab-btn.active { background: var(--color-background-primary); color: var(--color-text-primary); border-color: var(--color-border-primary); font-weight: 500; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.device-card {
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-md);
+  padding: 0.85rem;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: border-color .15s;
+}
+.device-card:hover { border-color: var(--color-border-secondary); }
+.device-card.open { border-color: var(--color-border-primary); }
+.device-title { font-size: 14px; font-weight: 500; display: flex; justify-content: space-between; align-items: center; }
+.device-body { display: none; margin-top: 10px; font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+.device-card.open .device-body { display: block; }
+.chevron { font-size: 12px; transition: transform .2s; }
+.device-card.open .chevron { transform: rotate(180deg); }
+
+.prop-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 13px; }
+.prop-row:last-child { border-bottom: none; }
+.prop-key { color: var(--color-text-secondary); }
+.prop-val { font-weight: 500; color: var(--color-text-primary); }
+
+.timeline { position: relative; padding-left: 24px; }
+.timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 0.5px; background: var(--color-border-secondary); }
+.tl-item { position: relative; margin-bottom: 1.25rem; }
+.tl-dot { position: absolute; left: -21px; top: 3px; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--color-border-primary); background: var(--color-background-primary); }
+.tl-title { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+.tl-body { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+.tl-badge { margin-left: 8px; }
+
+.challenge-row { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 10px; }
+.chal-icon { font-size: 16px; width: 24px; flex-shrink: 0; }
+.chal-text { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+.chal-title { font-weight: 500; color: var(--color-text-primary); font-size: 13px; }
+
+.slider-wrap { margin-bottom: 1rem; }
+.slider-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; color: var(--color-text-secondary); }
+.slider-val { font-weight: 500; color: var(--color-text-primary); }
+
+.compare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cmp-card {
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-md);
+  padding: 10px;
+  text-align: center;
+}
+.cmp-card.highlight { border-color: var(--color-border-info); }
+.cmp-mat { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+.cmp-val { font-size: 20px; font-weight: 500; }
+.cmp-unit { font-size: 11px; color: var(--color-text-secondary); }
+
+.fom-row { display: grid; grid-template-columns: 140px 1fr 80px; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+.fom-mat { color: var(--color-text-secondary); }
+.fom-val { font-weight: 500; text-align: right; }
+
+.section-header { font-size: 16px; font-weight: 500; margin-bottom: 1rem; color: var(--color-text-primary); }
+.section-intro { font-size: 14px; color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 1.25rem; }
+
+.callout {
+  border-left: 3px solid var(--color-border-info);
+  background: var(--color-background-info);
+  padding: 10px 14px;
+  border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+  font-size: 13px;
+  color: var(--color-text-primary);
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+.callout.warn { border-color: var(--color-border-warning); background: var(--color-background-warning); }
+.callout.danger { border-color: var(--color-border-danger); background: var(--color-background-danger); }
+.callout.success { border-color: var(--color-border-success); background: var(--color-background-success); }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.roadmap-item {
+  display: grid; grid-template-columns: 120px 1fr 1fr;
+  gap: 8px; align-items: start; padding: 8px 0;
+  border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 13px;
+}
+.roadmap-item:last-child { border-bottom: none; }
+.rm-cat { font-weight: 500; color: var(--color-text-primary); }
+.rm-now { color: var(--color-text-secondary); }
+.rm-future { color: var(--color-text-info); }
+
+.perf-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 13px; }
+.perf-row:last-child { border-bottom: none; }
+
+.stat-highlight { font-size: 28px; font-weight: 500; color: var(--color-text-primary); }
+.stat-context { font-size: 13px; color: var(--color-text-secondary); margin-top: 2px; }
+</style>
+
+<h2 class="sr-only">Analyse : Composants de puissance en diamant</h2>
+
+<nav class="nav" id="main-nav">
+  <button class="nav-btn active" onclick="showSection('mat')">Matériau</button>
+  <button class="nav-btn" onclick="showSection('comp')">Comparatif</button>
+  <button class="nav-btn" onclick="showSection('devices')">Composants</button>
+  <button class="nav-btn" onclick="showSection('fom')">Figures de mérite</button>
+  <button class="nav-btn" onclick="showSection('thermal')">Thermique</button>
+  <button class="nav-btn" onclick="showSection('bench')">Benchmark système</button>
+  <button class="nav-btn" onclick="showSection('roadmap')">Feuille de route</button>
+</nav>
+
+<div id="mat" class="section active">
+  <p class="section-intro">Le diamant est un semi-conducteur à ultra-large gap de bande (UWBG). Ses propriétés électrothermiques sont sans équivalent, mais sa maîtrise technologique reste partielle.</p>
+
+  <div class="grid4">
+    <div class="metric"><div class="metric-label">Gap de bande</div><div class="metric-value">5.5</div><div class="metric-unit">eV</div><div class="metric-sub">vs 1.1 eV pour Si</div></div>
+    <div class="metric"><div class="metric-label">Champ critique max</div><div class="metric-value">20</div><div class="metric-unit">MV/cm</div><div class="metric-sub">vs 0.3 pour Si</div></div>
+    <div class="metric"><div class="metric-label">Conductivité thermique</div><div class="metric-value">2400</div><div class="metric-unit">W/m·K</div><div class="metric-sub">+ élevée de tous les matériaux</div></div>
+    <div class="metric"><div class="metric-label">Mobilité des trous</div><div class="metric-value">2100</div><div class="metric-unit">cm²/V·s</div><div class="metric-sub">à faible dopage</div></div>
+  </div>
+
+  <div class="tab-row">
+    <button class="tab-btn active" onclick="showTab('mat','substrats')">Substrats</button>
+    <button class="tab-btn" onclick="showTab('mat','dopage')">Dopage</button>
+    <button class="tab-btn" onclick="showTab('mat','surface')">Terminaison de surface</button>
+    <button class="tab-btn" onclick="showTab('mat','mobilite')">Mobilité</button>
+    <button class="tab-btn" onclick="showTab('mat','hetero')">Hétérojonctions</button>
+  </div>
+
+  <div class="tab-content active" data-tab="mat-substrats">
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title">HPHT — Haute Pression Haute Température</div>
+        <div class="card-sub">Méthode industrielle historique. Produit des cristaux de haute pureté avec une faible densité de dislocations (~10⁵ cm⁻² pour le type Ib, &lt;10³ cm⁻² pour le type IIa).<br><br>Taille maximale : 10×10 mm² pour le type IIa. Principalement utilisé comme substrat de base pour la croissance CVD. Substrats de type Ib préférés pour les dispositifs électroniques (coût/qualité).</div>
+        <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="badge badge-success">Haute pureté</span>
+          <span class="badge badge-success">Faibles dislocations</span>
+          <span class="badge badge-danger">Très petite taille</span>
+          <span class="badge badge-warning">Coût élevé</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">CVD — Dépôt Chimique en Phase Vapeur</div>
+        <div class="card-sub">Technique principale pour les couches actives des composants. Permet des substrats jusqu'à ~0.5 pouce (monocristal) ou &gt;2 pouces en configuration mosaïque. Les joints de grain de la mosaïque limitent les performances et augmentent les contraintes.<br><br>Alternative : croissance hétéroépitaxiale sur iridium (Ir), permettant &gt;3 pouces mais avec une haute densité de dislocations (10⁷–10⁹ cm⁻²).</div>
+        <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="badge badge-success">Plus grande surface</span>
+          <span class="badge badge-warning">Qualité cristalline moindre</span>
+          <span class="badge badge-danger">Dislocations élevées (hétéro)</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Classification des cristaux de diamant</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Type</th><th>Caractéristique</th><th>Utilisation électronique</th></tr></thead>
+          <tbody>
+            <tr><td>Ia / IaA / IaB</td><td>Forte concentration N (0.3–0.5%), agrégats de N</td><td>Non adapté — N en substitution crée des pièges profonds</td></tr>
+            <tr><td>Ib</td><td>N isolés en substitution, HPHT courant</td><td><strong>Substrat standard</strong> : faible coût, densité dislocations ~10⁵ cm⁻²</td></tr>
+            <tr><td>IIa</td><td>Très faible N et B, forme la plus pure</td><td>Substrat premium : &lt;10³ cm⁻², mais fabrication complexe et coût élevé</td></tr>
+            <tr><td>IIb</td><td>B &gt; N, semi-conducteur p</td><td>Couches actives p-type (avec bore comme dopant)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content" data-tab="mat-dopage">
+    <div class="callout warn">Le dopage est le verrou technologique principal du diamant. L'énergie d'ionisation du bore (0.38 eV) est trop élevée pour une activation complète à température ambiante. Le phosphore (n-type) est encore plus profond (0.57 eV) et difficile à maîtriser.</div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title">Dopage p-type — Bore (B)</div>
+        <div class="card-sub">Niveau accepteur à <strong>0.38 eV</strong> au-dessus du maximum de la bande de valence. À 300 K, seulement une fraction du bore est ionisée → résistivité élevée.<br><br>La concentration en trous croît fortement avec la température (voir figures 2a,b du papier). À 500–700 K, l'activation devient significative.<br><br>Fenêtre disponible : 10¹⁵ à &gt;10²¹ cm⁻³. Épaisseur : jusqu'à ~100 µm.<br><br>Compensation (ND/NA) critique : même un faible taux (&lt;1%) réduit significativement la mobilité et la concentration de trous libres.</div>
+        <div style="margin-top:10px">
+          <div class="bar-container"><div class="bar-label"><span>Concentration min</span><span>~10¹⁵ cm⁻³</span></div></div>
+          <div class="bar-container"><div class="bar-label"><span>Concentration max démontrée</span><span>&gt;10²¹ cm⁻³</span></div></div>
+          <div class="bar-container"><div class="bar-label"><span>Épaisseur max démontrée</span><span>~100 µm</span></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Dopage n-type — Phosphore (P)</div>
+        <div class="card-sub">Niveau donneur à <strong>0.57 eV</strong> sous le minimum de la bande de conduction. Encore plus profond que le bore → ionisation encore plus incomplète.<br><br>Orientation &lt;111&gt; préférable pour l'incorporation du P. Croissance à haute température requise. Dopage lourd (&gt;5×10¹⁹ cm⁻³) très difficile.<br><br>Fenêtre disponible : 3×10¹⁵ à ~8×10¹⁹ cm⁻³. Épaisseur : jusqu'à ~5 µm seulement.<br><br>C'est le <strong>verrou principal</strong> : pas de bon n-type = pas de transistors n-channel performants, pas de diodes PIN efficaces, pas d'intégration complémentaire.</div>
+        <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="badge badge-danger">Niveau très profond</span>
+          <span class="badge badge-danger">Épaisseur limitée</span>
+          <span class="badge badge-warning">En développement actif</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Impact de l'ionisation incomplète sur les performances</div>
+      <div class="card-sub">L'ionisation incomplète du bore est la cause directe de plusieurs comportements atypiques du diamant :<br><br>
+        <strong>1. Résistance à l'état passant (Ron) à coefficient de température négatif (NTC) :</strong> Plus la jonction est chaude, plus le bore s'ionise, plus la résistivité chute, plus Ron diminue. Ceci est le contraire du silicium (PTC).<br><br>
+        <strong>2. Performances médiocres à 300 K :</strong> À température ambiante, la concentration de trous libres est bien inférieure à la concentration de bore total, ce qui donne une résistivité trop élevée pour rivaliser avec SiC ou GaN à RT.<br><br>
+        <strong>3. Avantages croissants avec la température :</strong> Au-delà de ~450 K, le diamant commence à surpasser SiC et GaN grâce à la combinaison activation + mobilité élevée.
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content" data-tab="mat-surface">
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title">Terminaison Oxygène (O-terminated)</div>
+        <div class="card-sub">Obtenue par traitement à l'ozone ou acide chaud. Induit une <strong>affinité électronique positive de +1.7 eV</strong>.<br><br>Propriétés :<br>
+          • Améliore l'adhésion des oxydes de grille (Al₂O₃, SiO₂)<br>
+          • Fort effet de pinning du niveau de Fermi (FLP) dû aux états d'interface<br>
+          • Permet des barrières duales sur conduction ET valence pour certains oxydes<br>
+          • Utilisée pour supprimer le canal 2DHG (convertir H-terminated → O-terminated supprime la conductivité de surface)<br><br>
+          Al₂O₃ donne les meilleures performances sur O-terminated pour les MOS. Interface encore très défective comparée au Si/SiO₂.</div>
+        <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="badge badge-info">MOS/MOSFET</span>
+          <span class="badge badge-warning">États d'interface élevés</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Terminaison Hydrogène (H-terminated) + 2DHG</div>
+        <div class="card-sub">Obtenue par traitement plasma ou filament chaud. Induit une <strong>affinité électronique négative (NEA) de &gt;−1 eV</strong>.<br><br>Phénomène unique : la surface devient conductrice sans dopage ! Des molécules adsorbées (NO₂, Al₂O₃, MoO₃, V₂O₅…) échangent des électrons avec la bande de valence du diamant, créant un <strong>gaz de trous 2D (2DHG)</strong> à l'interface.<br><br>Propriétés du 2DHG :<br>
+          • Densité de porteurs : 10¹² à 10¹⁴ cm⁻² (avec NO₂)<br>
+          • Mobilité typique : 100–300 cm²/V·s à RT<br>
+          • Activation quasi-totale à 300 K (pas d'ionisation incomplète !)<br>
+          • Stable jusqu'à &gt;725 K avec passivation Al₂O₃<br>
+          • Fonctionne aussi sur diamant polycristallin et hétéroépitaxial</div>
+        <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="badge badge-success">Canal activé à 300 K</span>
+          <span class="badge badge-info">HFET / 2DHG-FET</span>
+          <span class="badge badge-warning">Stabilité long terme</span>
+        </div>
+      </div>
+    </div>
+    <div class="callout success">Le 2DHG est actuellement la solution la plus prometteuse pour contourner le problème d'ionisation incomplète à température ambiante. C'est la base des composants diamant les plus performants aujourd'hui.</div>
+  </div>
+
+  <div class="tab-content" data-tab="mat-mobilite">
+    <div class="callout">Des discordances historiques entre les mesures TOF, TRCR et Hall ont créé de la confusion. Les valeurs RT retenues sont : électrons ~1000 cm²/V·s (Hall), trous ~2100 cm²/V·s. Les mesures TOF surestimaient (ex. 5300–7300 cm²/V·s) à cause du facteur de scattering Hall.</div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title">Mobilité des trous — bulk (boron-doped)</div>
+        <div class="card-sub">
+          <strong>Mécanismes de diffusion selon la température :</strong><br><br>
+          • <strong>Basse T :</strong> diffusion sur impuretés ionisées et neutres (dominant car énergie d'ionisation élevée du bore)<br>
+          • <strong>T intermédiaire :</strong> phonons acoustiques intra-bande<br>
+          • <strong>Haute T :</strong> interaction avec phonons optiques (mécanisme limitant la mobilité à HT)<br><br>
+          Mobilité maximale (~2100 cm²/V·s) atteinte seulement à faible dopage. Chute rapide au-dessus de 10¹⁷ cm⁻³ (diffusion sur impuretés neutres).
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Mobilité du 2DHG — surface H-terminated</div>
+        <div class="card-sub">
+          Mobilité typique : <strong>100–300 cm²/V·s</strong> (bien inférieure au bulk).<br><br>
+          Limité par :<br>
+          • Rugosité de surface<br>
+          • Diffusion sur impuretés ionisées (charges negatives des adsorbates créant le 2DHG)<br>
+          • Fort champ électrique de surface (confinement du 2DHG)<br><br>
+          La résistivité du canal 2DHG est quasi indépendante de la température (expérimentalement confirmé). C'est un avantage pour la prédiction des performances : Ron stable de 10 K à 700 K.<br><br>
+          <strong>Delta-doped FETs :</strong> mobilité encore plus faible (&lt;20 cm²/V·s), le gain attendu n'est pas obtenu.<br>
+          <strong>MOSFET inversion (C-OH) :</strong> seulement 8 cm²/V·s (interface Al₂O₃/diamant non optimale).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content" data-tab="mat-hetero">
+    <div class="card">
+      <div class="card-title">Hétérojonctions diamant / nitrures du groupe III</div>
+      <div class="card-sub">
+        Les hétérojonctions entre le diamant et AlN, GaN, BN offrent une voie pour obtenir un canal entièrement activé à RT sans 2DHG de surface.<br><br>
+        <strong>Pourquoi pas GaN directement ?</strong> La croissance de GaN sur diamant est difficile (désaccord de maille important).<br><br>
+        <strong>AlN/Diamant :</strong> Première démonstration d'une diode n-p AlN/diamant par Miskys et al. (MBE). Première hétérojonction FET AlN/diamant par Imura et al. (MOVPE) sur surface O-terminated (meilleure adhésion qu'H-terminated pour AlN).<br><br>
+        <strong>BN/Diamant :</strong> h-BN (hexagonal BN) exploré comme diélectrique de grille de haute qualité. Sasama et al. ont démontré un FET diamant avec h-BN monocristallin comme grille, atteignant une très haute mobilité.<br><br>
+        Ces structures restent à un stade exploratoire mais ouvrent des perspectives pour les applications RF et puissance combinant les propriétés des deux matériaux.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="comp" class="section">
+  <p class="section-intro">Comparaison quantitative des propriétés clés entre les semi-conducteurs de puissance. Le diamant domine sur presque tous les critères intrinsèques, mais reste limité par ses défis technologiques.</p>
+
+  <div class="legend">
+    <div class="leg-item"><div class="leg-dot bar-si"></div> Silicium (Si)</div>
+    <div class="leg-item"><div class="leg-dot bar-sic"></div> 4H-SiC</div>
+    <div class="leg-item"><div class="leg-dot bar-gan"></div> GaN</div>
+    <div class="leg-item"><div class="leg-dot bar-ga2o3"></div> Ga₂O₃</div>
+    <div class="leg-item"><div class="leg-dot bar-diam"></div> Diamant</div>
+    <div class="leg-item"><div class="leg-dot bar-aln"></div> AlN</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Champ électrique critique (MV/cm) — normalisé à Si=1</div>
+    <div id="bar-ec"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Conductivité thermique (W/m·K) — normalisé à Si=1</div>
+    <div id="bar-kth"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Mobilité des trous (cm²/V·s) — normalisé à Si=1</div>
+    <div id="bar-muh"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Gap de bande (eV)</div>
+    <div id="bar-eg"></div>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <div class="card-title">Tableau comparatif complet (données Table 1 du papier)</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Propriété</th><th>Si</th><th>4H-SiC</th><th>GaN</th><th>Ga₂O₃</th><th class="td-diamond">Diamant</th><th>AlN</th></tr></thead>
+        <tbody>
+          <tr><td>Gap (eV)</td><td>1.1</td><td>3.3</td><td>3.4</td><td>4.9</td><td class="td-diamond">5.5</td><td>6.1</td></tr>
+          <tr><td>Ec (MV/cm)</td><td>0.3</td><td>2.8</td><td>3.5</td><td>8</td><td class="td-diamond">7–20</td><td>10</td></tr>
+          <tr><td>µ électrons (cm²/V·s)</td><td>1500</td><td>1000</td><td>2000 (2DEG)</td><td>300</td><td class="td-diamond">1060</td><td>300</td></tr>
+          <tr><td>µ trous (cm²/V·s)</td><td>480</td><td>120</td><td>&lt;100 (2DHG)</td><td>—</td><td class="td-diamond">2100</td><td>14</td></tr>
+          <tr><td>κ thermique (W/m·K)</td><td>150</td><td>370</td><td>100–253</td><td>11–27</td><td class="td-diamond">2200–2400</td><td>253–319</td></tr>
+          <tr><td>Permittivité relative</td><td>11.8</td><td>9.8</td><td>9</td><td>9.9</td><td class="td-diamond">5.5</td><td>8.5</td></tr>
+          <tr><td>Diamètre substrat (pouces)</td><td>8–18</td><td>8</td><td>8</td><td>4</td><td class="td-diamond">&lt;1</td><td>2</td></tr>
+          <tr><td>Dislocations (cm⁻²)</td><td>&lt;10</td><td>10²</td><td>10⁴</td><td>10⁴</td><td class="td-diamond">10⁴–10⁶</td><td>10⁴</td></tr>
+          <tr><td>Vsat électrons (×10⁷ cm/s)</td><td>1</td><td>1.9</td><td>2.5</td><td>2</td><td class="td-diamond">2.5</td><td>1.4</td></tr>
+          <tr><td>Tension built-in (V)</td><td>0.6</td><td>2.8</td><td>2.9</td><td>—</td><td class="td-diamond">4.9</td><td>—</td></tr>
+          <tr><td>Dopage n</td><td>Disponible</td><td>Disponible</td><td>Disponible</td><td>Disponible</td><td class="td-diamond">Modéré</td><td>Modéré</td></tr>
+          <tr><td>Dopage p</td><td>Disponible</td><td>Disponible</td><td>Disponible</td><td>Non disponible</td><td class="td-diamond">Disponible</td><td>Faible</td></tr>
+          <tr><td>Composants commerciaux</td><td>MOSFETs, IGBTs...</td><td>Diodes, BJTs, MOSFETs...</td><td>HEMTs</td><td>—</td><td class="td-diamond">—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div id="devices" class="section">
+  <p class="section-intro">Tour d'horizon de tous les types de composants fabriqués en diamant, avec leurs performances démontrées, leurs structures, et leurs limitations actuelles.</p>
+
+  <div class="tab-row">
+    <button class="tab-btn active" onclick="showTab('devices','diodes')">Diodes</button>
+    <button class="tab-btn" onclick="showTab('devices','mosfet')">MOSFETs</button>
+    <button class="tab-btn" onclick="showTab('devices','jfet')">JFETs / MESFETs</button>
+    <button class="tab-btn" onclick="showTab('devices','hfet')">HFETs (2DHG)</button>
+    <button class="tab-btn" onclick="showTab('devices','bjt')">BJTs</button>
+    <button class="tab-btn" onclick="showTab('devices','vac')">Commutateurs vide</button>
+    <button class="tab-btn" onclick="showTab('devices','term')">Terminaisons</button>
+  </div>
+
+  <div class="tab-content active" data-tab="devices-diodes">
+    <div class="callout">Les diodes Schottky p-type sont les composants diamant les plus avancés. Le dopage n-type insuffisant oriente vers des structures unipolaires ou pseudo-bipolaires plutôt que PIN classiques.</div>
+    <div class="device-card" onclick="toggleDevice(this)">
+      <div class="device-title">Diode Schottky verticale <span class="badge badge-success" style="margin-left:auto;margin-right:8px">État de l'art</span><span class="chevron">▼</span></div>
+      <div class="device-body">
+        <strong>Structure :</strong> Métal/couche p-type/p++ (contact ohmique). Substrat HPHT.<br><br>
+        <strong>Meilleures performances démontrées :</strong><br>
+        • Tension de claquage : &gt;10 kV (Volpe et al.), &gt;1.8 kV à 300 K (Umezawa)<br>
+        • Courant ON : 20 A à V=1.8 V à 300 K ; &gt;20 A à 1.2 V à 500 K (Bormashov)<br>
+        • Densité de courant : &gt;100 A/cm² à 2 V ; <strong>4500 A/cm² à V=7 V à 300 K</strong> (métal Zr, Traore)<br>
+        • Champ critique mesuré : <strong>7.7 MV/cm⁻¹</strong> (record mondial)<br>
+        • Opération HT stable jusqu'à 525 K sans dégradation des propriétés Schottky<br><br>
+        <strong>Métaux de grille explorés :</strong> W, Zr, Cu, Au, Pt, Mo. Zr donne le meilleur compromis (annealing à 750 K).<br><br>
+        <strong>Limitation principale :</strong> Non-uniformité du matériau → dispersions importantes entre dispositifs. BV limitée par les défauts cristallins.
+      </div>
+    </div>
+    <div class="device-card" onclick="toggleDevice(this)">
+      <div class="device-title">Diode Schottky pseudo-verticale <span class="badge badge-info" style="margin-left:auto;margin-right:8px">Scalabilité limitée</span><span class="chevron">▼</span></div>
+      <div class="device-body">
+        <strong>Raison d'être :</strong> Difficulté d'obtenir de grands substrats autoportants à faible résistivité. La couche p++ sur laquelle est déposé le contact ohmique est grown on top du substrat HPHT.<br><br>
+        <strong>Structure :</strong> Schottky/p/p++ sur substrat Ib semi-isolant. Courant circule latéralement vers le contact ohmique.<br><br>
+        <strong>Performances :</strong><br>
+        • BV : &gt;1.6 kV à 300 K<br>
+        • Densité courant : jusqu'à 200 A/cm² après recuit Zr à 750 K<br>
+        • Scalabilité du BV et Ron limitée (géométrie latérale)<br><br>
+        <strong>Note :</strong> La couche MIP (Metal-Intrinsic-P) est une variante où la région de dérive est très faiblement dopée → comportement de courant limité par charge d'espace.
+      </div>
+    </div>
+    <div class="device-card" onclick="toggleDevice(this)">
+      <div class="device-title">Diode PIN verticale <span class="badge badge-warning" style="margin-left:auto;margin-right:8px">Durée vie porteurs limitante</span><span class="chevron">▼</span></div>
+      <div class="device-body">
+        <strong>Avantage théorique :</strong> Modulation de conductivité → meilleure performance que Schottky au-delà de 10 kV et basse fréquence (&lt;10 kHz).<br><br>
+        <strong>Réalité expérimentale :</strong><br>
+        • BV &gt;11 kV démontrée (Suzuki)<br>
+        • Courant ON limité : &lt;100 mA à V=5 V à 300 K ; &gt;100 A/cm² à V=30 V<br>
+        • Courant &gt;100 A/cm² à 10 V à 500 K possible<br><br>
+        <strong>Problèmes rédhibitoires :</strong><br>
+        1. Durée de vie des porteurs minoritaires : &lt;10 ns état de l'art (besoin &gt;100 ns pour modulation efficace)<br>
+        2. Haute tension built-in (~4.9 V) → forte chute de tension ON-state permanente<br>
+        3. Reproductibilité et uniformité faibles<br>
+        4. Coefficient de température positif du BV : bien surtout à haute température<br><br>
+        <strong>Application niche démontrée :</strong> Détecteur de neutrons lents (grâce au bore dans la structure).
+      </div>
+    </div>
+    <div class="device-card" onclick="toggleDevice(this)">
+      <div class="device-title">Diode Schottky-pN (SPND) <span class="badge badge-success" style="margin-left:auto;margin-right:8px">Record densité courant</span><span class="chevron">▼</span></div>
+      <div class="device-body">
+        <strong>Concept innovant :</strong> Métal Schottky sur couche n-type (N ou P dopée) qui peut dépléter complètement en ON et en OFF. Permet injection de trous depuis la couche p+ en ON tout en supportant la tension inverse.<br><br>
+        <strong>Avantage :</strong> Pas de compromis théorique BV/Ron (pas de limite unipolaire classique). Conduction mode bipolaire possible sans la haute built-in voltage d'une jonction p-n classique.<br><br>
+        <strong>Performances :</strong><br>
+        • Densité courant record : <strong>&gt;60 kA/cm²</strong> à V=6 V à 300 K (Makino)<br>
+        • BV : &gt;55 V à 300 K (encore limitée par épaisseur couche n)<br>
+        • Commutation rapide : ~10 ns pour faible tension inverse (&lt;−5 V)<br>
+        • Courant dominant par émission thionique sous la tension de bande plate<br><br>
+        <strong>Limitation :</strong> Scalabilité du BV difficile (épaisseur/dopage couche n fixent une limite).
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content" data-tab="devices-mosfet">
+    <div class="callout warn">Les MOSFETs diamant souffrent de la mauvaise qualité de l'interface diamant/oxyde. Pas d'oxyde natif sur diamant → interfaces défectives. Deux régimes distincts : déplétion profonde (normalement-ON) et inversion (normalement-OFF).</div>
+    <div class="device-card" onclick="toggleDevice(this)">
+      <div class="device-title">MOSFET à déplétion profonde (normally-ON) <span class="chevron">▼</span></div>
+      <div class="device-body">
+        <strong>Concept unique au diamant :</strong> Le gap très large (5.5 eV) donne une concentration intrinsèque de porteurs quasi nulle. Sans source/drain, pas de porteurs minoritaires → état de déplétion profonde stable et permanent (impossible dans Si).<br><br>
+        <strong>Structure Al₂O₃/(Ti/Pt/Au) :</strong> Couche p-type boron-doped, oxyde de grille Al₂O₃.<br><br>
+        <strong>Performances latéral (Pham et al.) :</strong><br>
+        • BV : &gt;200 V à 300 K<br>
+        • Champ de claquage mesuré : 4 MV/cm<br>
+        • Densité courant : ~0.1 mA/mm à 300 K ; &gt;5×10⁻³ mA/mm à 450 K<br><br>
+        <strong>FinFET vertical (Huang et al.) :</strong><br>
+        • Structure fin permet comportement normally-OFF (canal partiellement déplété à Vg=0)<br>
+        • Concentration bore : 5×10¹⁶ cm⁻³, oxyde SiO₂ 45 nm<br>
+        • Courant max : 29 µA à 450 K<br>
+        • Mesures BV non reportées (superposition grille/drain limite le BV max)
+      </div>
+    </div>
+    <div class="device-card" onclick="toggleDevice(this)">
+      <div class="device-title">MOSFET en inversion (normally-OFF) — premier démontré <span class="badge badge-success" style="margin-left:auto;margin-right:8px">Preuve de concept 2016</span><span class="chevron">▼</span></div>
+      <div class="device-body">
+        <strong>Référence :</strong> Matsumoto et al., 2016, Scientific Reports.<br><br>
+        <strong>Structure :</strong> Corps p-dopé n-type diamant / Al₂O₃ (obtenu par recuit humide). Substrat HPHT &lt;111&gt;.<br><br>
+        <strong>Performances :</strong><br>
+        • Densité courant max : 1.6 mA/mm à VGS=−12 V, VD=−5 V<br>
+        • Mobilité de canal FET : <strong>8 cm²/V·s</strong> (très faible, interface non optimale)<br>
+        • Normalement-OFF : Vth ≈ −6.3 V<br>
+        • BV : &lt;50 V<br><br>
+        <strong>Problèmes identifiés :</strong><br>
+        • Haute densité d'états d'interface : &gt;6×10¹² cm⁻²·eV⁻¹<br>
+        • Mobilité très dégradée par les pièges<br>
+        • BV encore faible<br><br>
+        <strong>Signification :</strong> Première preuve qu'un MOSFET en inversion est possible dans le diamant. La voie vers un transistor p-channel normally-OFF viable est ouverte.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Alignement de bandes — Oxydes sur diamant H-terminated vs O-terminated</div>
+      <div class="card-sub">
+        L'alignement de bandes conditionne le type de barrière qu'un oxyde peut former :<br><br>
+        <strong>H-terminated (NEA) :</strong> La NEA signifie que la bande de conduction se trouve sous le niveau du vide. Presque tous les oxydes ont leur bande de conduction au-dessus → pas de barrière pour les électrons côté conduction. Seule une barrière simple (côté valence) est disponible. Utile pour les HFETs où une seule barrière 2DHG suffit.<br><br>
+        <strong>O-terminated (+1.7 eV affinité) :</strong> Seuls quelques oxydes (SiO₂, Al₂O₃) permettent une double barrière conduction+valence. Al₂O₃ donne les meilleures performances : gap expérimental ~5.7 eV sur diamant, avec un alignement favorable pour le contrôle des trous.<br><br>
+        La qualité de l'interface reste le facteur limitant principal : densité d'états interfaciaux bien supérieure à celle du Si/SiO₂ pour tous les couples diamant/oxyde connus.
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content" data-tab="devices-jfet">
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title">MESFET (Metal-Semiconductor FET)</div>
+        <div class="card-sub">
+          <strong>Avantage :</strong> Pas d'oxyde de grille → pas de problème d'interface. Grille Schottky directement sur p-type.<br><br>
+          <strong>Métaux de grille :</strong> Mo, Pt, Al explorés.<br><br>
+          <strong>Performances (Umezawa, Driche) :</strong><br>
+          • BV &gt;2 kV à 300 K (distance grille-drain 50 µm)<br>
+          • BV &gt;3 kV pour MESFET reverse-blocking<br>
+          • Courant : ~0.14 mA/mm à 300 K ; ~2 mA/mm à 500 K (activation bore)<br>
+          • ~30 mA à T&gt;550 K<br>
+          • Bonne scalabilité du BV avec la distance grille-drain<br>
+          • Configuration reverse-blocking possible (Schottky sur grille ET drain)<br><br>
+          <strong>Limitation :</strong> Normalement-ON avec Vth élevé. Résistance aux radiations démontrée.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">JFET (Junction FET)</div>
+        <div class="card-sub">
+          <strong>Construction :</strong> Jonction p–n+ fabriquée par croissance sélective de couche n+ (phosphore, orientation &lt;111&gt;).<br><br>
+          <strong>Performances (Iwasaki, Hoshino) :</strong><br>
+          • BV &gt;600 V à 300 K (coefficient de temp. positif)<br>
+          • Courant : 600 A/cm² à T=500 K<br>
+          • 40 A/cm² à 300 K en mode unipolaire<br>
+          • ~3.5 kA/cm² à 500 K en mode bipolaire (Ig=1 µA)<br><br>
+          <strong>Normally-OFF :</strong> Canal &lt;0.2 µm + faible dopage → pinch-off à Vg=0. Vth ~−1.2 V.<br><br>
+          <strong>Problème HT :</strong> À haute température, le Vth se déplace positivement → peut devenir normally-ON ! (Confirmé par TCAD et expérience).<br><br>
+          <strong>Mode bipolaire :</strong> Injection d'électrons dans la région p → augmentation courant mais commutation plus lente.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content" data-tab="devices-hfet">
+    <div class="callout success">Les HFETs sont actuellement les composants diamant les plus performants. Ils exploitent le 2DHG H-terminated pour un canal pleinement activé à 300 K.</div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title">HFET latéral</div>
+        <div class="card-sub">
+          <strong>Structure :</strong> Source/Grille/Drain sur surface H-terminated. Oxyde de grille : Al₂O₃ (ALD).<br><br>
+          <strong>Top performances (Hirama, Kawarada) :</strong><br>
+          • Courant : <strong>1.3 A/mm</strong> à VGS=−5 V, VDS=−12 V<br>
+          • BV : <strong>&gt;2 kV</strong> (Kitabayashi, normally-OFF avec C–O partiel)<br>
+          • Stabilité HT : &gt;725 K<br>
+          • Fréquence de coupure : 53 GHz (RF, Russell et al.)<br><br>
+          <strong>Normally-OFF obtenu par :</strong><br>
+          1. Oxydation partielle du canal sous la grille (C–O bounds)<br>
+          2. Double couche high-k pour supprimer les niveaux inoccupés (Liu et al.)<br><br>
+          <strong>Triple-gate HFET :</strong> Courant dans les deux directions (latéral ET planaire). Plus haute densité courant que HFET latéral classique.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">HFET vertical</div>
+        <div class="card-sub">
+          <strong>Motivation :</strong> Le HFET latéral est limité en scalabilité du Ron (courant latéral). Structure verticale pour réduire Ron.<br><br>
+          <strong>Structure (Inaba, Oi) :</strong> Tranchée gravée profondément, surface H-terminated sur les flancs verticaux. Canal 2DHG sur les parois de tranchée.<br><br>
+          <strong>Performances :</strong><br>
+          • BV : ~350 V à 300 K<br>
+          • Courant : &gt;0.2 A/mm à 300 K et 600 K (VDS=−50 V, VGS=−20 V)<br><br>
+          <strong>Avantages :</strong> Étalement de courant vertical depuis couche p+. Fonctionne à 600 K.<br><br>
+          <strong>Limitations :</strong> BV encore limitée. Fabrication complexe (gravure profonde). Spécifications de la couche n cruciales pour réduire la fuite verticale. La contribution verticale du courant ne commence qu'à partir de la couche p+.
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Stabilité et fiabilité du 2DHG</div>
+      <div class="card-sub">
+        La stabilité long terme des HFETs est un problème non résolu. Les adsorbates qui créent le 2DHG peuvent se désorber sous polarisation ou à haute température.<br><br>
+        <strong>Solutions étudiées :</strong><br>
+        • Al₂O₃ par ALD : meilleure stabilité que les adsorbates moléculaires (NO₂)<br>
+        • MoO₃ et V₂O₅ avec recuit in situ à ~675 K avant dépôt oxyde : améliore significativement la stabilité long terme à haute température<br>
+        • Traitement thermique post-dépôt : réduit les courants de fuite et améliore les performances MOS<br><br>
+        <strong>Fuite de drain à haute température :</strong> Problème persistant dû à la concentration de dopage résiduel dans le substrat et à l'absence d'isolation électrique entre les dispositifs.
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content" data-tab="devices-bjt">
+    <div class="card">
+      <div class="card-title">Transistors Bipolaires à Jonction (BJT)</div>
+      <div class="card-sub">
+        <strong>Historique :</strong> Les premiers essais ont échoué à cause de la haute résistivité de la base n-type (~10¹⁸ cm⁻³) et de la faible longueur de diffusion des porteurs minoritaires (trous) dans la base.<br><br>
+        <strong>Progrès récents :</strong> Introduction de la couche n+ (hopping conductivity) → réduction de la résistance série du contact de base. Permet un gain en courant, mais la scalabilité reste limitée par la faible longueur de diffusion.<br><br>
+        <strong>Performances actuelles :</strong><br>
+        • BV : &gt;100 V à 300 K<br>
+        • Courant max : ~µA à VEB&gt;6 V ; ~30 mA à T&gt;550 K<br>
+        • Densité courant : non reportée de manière fiable<br><br>
+        <strong>Limitations :</strong><br>
+        1. Contrôle du dopage n et p simultanément requis<br>
+        2. Durée de vie des porteurs insuffisante pour un gain élevé<br>
+        3. BV encore faible<br><br>
+        <strong>Perspective :</strong> Peu probable comme composant de puissance haute performance à court terme. Plus utile pour des circuits logiques ou de commande intégrés sur substrat diamant.
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content" data-tab="devices-vac">
+    <div class="card">
+      <div class="card-title">Commutateurs à vide — Concept unique exploitant la NEA</div>
+      <div class="card-sub">
+        <strong>Principe :</strong> La surface H-terminated du diamant possède une affinité électronique négative (NEA). Des électrons injectés dans la bande de conduction peuvent être émis dans le vide sans barrière d'énergie. La diode PIN diamant sert d'émetteur d'électrons.<br><br>
+        <strong>Architecture :</strong> Diode PIN (cathode émetteur) + anode dans le vide + grille de contrôle. La tension de grille VG module l'injection dans la PIN et donc l'émission.<br><br>
+        <strong>Performances démontrées (Takeuchi et al.) :</strong><br>
+        • BV : <strong>10 kV</strong> à 300 K<br>
+        • Densité courant : 4 A/cm² à VG&lt;−20 V<br>
+        • Courant max : ~mA<br>
+        • Efficacité d'émission : ~2%<br><br>
+        <strong>Avantages potentiels :</strong><br>
+        • Pas de pertes par recouvrement inverse (pas de charges stockées dans le vide)<br>
+        • Commutation ultra-rapide théorique<br>
+        • Tensions très élevées possibles (isolation par vide)<br><br>
+        <strong>Problèmes non résolus :</strong><br>
+        • Courant max trop faible (quelques mA)<br>
+        • Efficacité d'émission à améliorer<br>
+        • Capacité de sortie (Coss) à réduire<br>
+        • Circuit driver non conventionnel pour l'électronique de puissance<br>
+        • Fiabilité sous vide poussé en environnement industriel
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content" data-tab="devices-term">
+    <div class="card">
+      <div class="card-title">Structures de terminaison pour champ électrique</div>
+      <div class="card-sub">
+        Sans terminaison, le pic de champ vertical au claquage est limité à 1–2.5 MV/cm dans les dispositifs réels (vs 7–20 MV/cm théorique). Les terminaisons sont essentielles.<br><br>
+        <strong>Plaque de champ planaire (a) :</strong> La plus utilisée. Optimisation par TCAD (Ikeda) : épaisseur optimale Al₂O₃ ~1.5 µm, SiO₂ ~0.9 µm pour 10⁻⁴ A/cm² de fuite max.<br><br>
+        <strong>Plaque de champ en rampe (b) :</strong> Réduction du pic de champ la plus efficace. Efficacité BV ~92% théorique (Brezeanu).<br><br>
+        <strong>Anneaux métalliques flottants (c) :</strong> Démontrés par Driche et al. Espacement et nombre des anneaux contrôlent le pic de champ latéral. Contraintes lithographiques élevées (forts gradients de champ).<br><br>
+        <strong>Double métal HB/LB (d) :</strong> Métal à haute barrière (HB) en périphérie, basse barrière (LB) au centre. Réduit la fuite thermoionique sans augmenter la tension de seuil.<br><br>
+        <strong>JTEs — Junction Termination Extensions (e) :</strong> Moins efficaces que dans Si/SiC car le dopage n-type est difficile. Tentatives avec N⁺ ou H⁺ (BV ~3.7 kV, Huang).<br><br>
+        <strong>SIPOS (f) :</strong> Polysilicium semi-isolant. Distribution uniforme du champ mais augmente la fuite ohmique de surface.<br><br>
+        <strong>Mesa (g) :</strong> Gravure profonde de la zone active. Difficile sur diamant épais (&gt;10 µm pour &gt;3 kV). Risque de fuite sur les flancs par défauts de gravure (RIE profond).
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="fom" class="section">
+  <p class="section-intro">Les figures de mérite (FOM) quantifient le potentiel d'un matériau pour l'électronique de puissance. Le BFOM classique est insuffisant pour le diamant — les auteurs proposent une approche plus complète.</p>
+
+  <div class="callout warn">Le BFOM (µ·ε·Ec³) ne peut pas être appliqué directement au diamant bulk à cause de l'ionisation incomplète. Ni le Ron_spec ne se déduit simplement du BFOM. Une approche basée sur les pertes totales (conduction + commutation) pour une application donnée est nécessaire.</div>
+
+  <div class="card">
+    <div class="card-title">BFOM théorique — Comparaison inter-matériaux</div>
+    <div class="card-sub" style="margin-bottom:12px">Normalisé au BFOM du silicium. Reflète le potentiel intrinsèque pour les composants unipolaires (Rob_spec minimal théorique).</div>
+    <div id="bfom-bars"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Limites du BFOM pour le diamant</div>
+      <div class="card-sub">
+        <strong>1. Ionisation incomplète du bore :</strong> La concentration de trous libres p est très inférieure à NA à 300 K → Ron_spec réel >> Ron_spec du BFOM.<br><br>
+        <strong>2. 2DHG devices :</strong> La concentration de porteurs et la mobilité 2DHG ne sont pas des propriétés bulk → BFOM inapplicable.<br><br>
+        <strong>3. Absence d'estimation des pertes de commutation :</strong> Le BFOM ne dit rien sur les charges de grille (Qg, Qgd, Qoss).<br><br>
+        <strong>4. Pas de lien avec la conductivité thermique :</strong> Pourtant décisive pour les applications haute puissance.<br><br>
+        <strong>5. Scalabilité :</strong> Ron scale avec la surface — la comparaison à même surface n'est pas toujours valide.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Approche proposée : minimisation des pertes totales</div>
+      <div class="card-sub">
+        Les auteurs proposent de trouver la surface active optimale S* qui minimise :<br><br>
+        <strong>P_total = P_conduction + P_commutation</strong><br><br>
+        • <strong>P_conduction</strong> ∝ Ron(T,NA) × I² × δ → dépend de l'ionisation incomplète, µ(T,NA)<br><br>
+        • <strong>P_commutation</strong> = (2/3) × CT(BV) × √BV × V^(3/2) × f → dépend de Coss(V), capacité de transition<br><br>
+        Pour chaque triplet (BV, I, f), on trouve l'aire optimale S* qui équilibre les deux termes. Cela permet de comparer diamant vs SiC à iso-performance et à iso-conditions.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Cas d'usage comparatif : 1.7 kV / 50 A / 20 kHz — Diamant vs SiC</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Paramètre</th><th>Diamant 20 kHz (450 K)</th><th>SiC 20 kHz (425 K)</th><th>Diamant 100 kHz (450 K)</th><th>SiC 100 kHz (425 K)</th></tr></thead>
+        <tbody>
+          <tr><td>Surface optimale (cm²)</td><td>0.25</td><td>1.85</td><td>0.10</td><td>0.85</td></tr>
+          <tr><td>Pertes conduction (W)</td><td>~6</td><td>~20</td><td>~13.5</td><td>~45</td></tr>
+          <tr><td>Pertes commutation (W)</td><td>~6</td><td>~20</td><td>~13.5</td><td>~45</td></tr>
+          <tr><td>Pertes totales (W)</td><td><strong>12</strong></td><td>40</td><td><strong>27</strong></td><td>90</td></tr>
+          <tr><td>Densité de courant (A/cm²)</td><td>200</td><td>27</td><td>500</td><td>59</td></tr>
+          <tr><td>Densité pertes (W/cm²)</td><td>54</td><td>20</td><td>270</td><td>105</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout success" style="margin-top:10px">À 20 kHz : diamant 10× plus petit, 3.3× moins de pertes que SiC. À 100 kHz : pertes diamant &lt; pertes SiC à 20 kHz !</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Cas d'usage : 10 kV / 10 A / 20 kHz — Diamant vs GaN vs SiC</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Paramètre</th><th>Diamant 500 K</th><th>GaN 500 K</th><th>Diamant 450 K</th><th>GaN 450 K</th><th>SiC 450 K</th></tr></thead>
+        <tbody>
+          <tr><td>Surface optimale (cm²)</td><td>0.22</td><td>0.435</td><td>0.225</td><td>0.325</td><td>0.335</td></tr>
+          <tr><td>Pertes totales (W)</td><td><strong>28</strong></td><td>47.4</td><td><strong>28.6</strong></td><td>35.3</td><td>39.9</td></tr>
+          <tr><td>Densité courant (A/cm²)</td><td>45.5</td><td>23</td><td>44.4</td><td>30.8</td><td>29.9</td></tr>
+          <tr><td>Volume dissipateur (cm³)</td><td>70</td><td>118</td><td>95</td><td>118</td><td>133</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div id="thermal" class="section">
+  <p class="section-intro">La thermique est à la fois l'atout majeur et un défi de conception unique du diamant. Le NTC (coefficient de température négatif) impose une approche radicalement différente du design de refroidissement.</p>
+
+  <div class="grid2">
+    <div class="metric"><div class="metric-label">Conductivité thermique</div><div class="metric-value">2400</div><div class="metric-unit">W/m·K</div><div class="metric-sub">16× SiC, 6.5× AlN</div></div>
+    <div class="metric"><div class="metric-label">Résistance thermique junction→case</div><div class="metric-value">NTC</div><div class="metric-unit">Ron(T) ↓ quand T ↑</div><div class="metric-sub">Contraire du Si/SiC !</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Le NTC : avantage paradoxal</div>
+      <div class="card-sub">
+        <strong>Mécanisme :</strong> L'ionisation incomplète du bore s'améliore avec la température → plus de trous libres → Ron diminue quand T monte.<br><br>
+        <strong>Conséquence sur la conception du dissipateur :</strong> On peut <em>délibérément</em> concevoir un dissipateur avec une résistance thermique élevée. La chaleur produite fait monter la jonction à ~450 K, ce qui réduit les pertes, ce qui réduit la puissance à dissiper — un équilibre auto-régulé favorable.<br><br>
+        <strong>Formule :</strong> RthCA = (Tj − 300 K) / (Ron(Tj) × I² × δ)<br><br>
+        Sur la plage 400–1600 K, Ron(T) diminue → RthCA augmente (dissipateur plus petit et léger acceptable).<br><br>
+        <strong>Exemple quantitatif (diode 1.2 kV / 10 A) :</strong> Diamant surface 0.37 mm² vs SiC 3.92 mm² (~10× plus petit). La résistance thermique junction-ambiance autorisée pour le diamant est bien supérieure à celle du SiC pour la même température de jonction.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Problème du NTC : focalisation du courant en parallèle</div>
+      <div class="card-sub">
+        <strong>Scénario :</strong> 2 diodes diamant en parallèle avec 10% de dispersion sur Ron_spec (variation de process typique).<br><br>
+        <strong>Ce qui se passe :</strong><br>
+        • La diode avec Ron plus faible conduit plus de courant<br>
+        • Elle chauffe plus → NTC → Ron baisse encore<br>
+        • Elle prend encore plus de courant → emballement<br>
+        • Résultat : 90% du courant dans une diode, 10% dans l'autre<br><br>
+        <strong>Solutions :</strong><br>
+        1. Couplage thermique fort entre les puces (même substrat, module thermiquement intégré)<br>
+        2. Augmenter RthCA (Tj monte → courant mieux partagé après transitoire électrothermique) — mais augmente la Tj et réduit la capacité de surge<br>
+        3. Sur le même die : pas de problème grâce à la κ thermique du diamant<br><br>
+        <strong>Conclusion :</strong> La parallélisation de puces diamant distinctes nécessite une gestion thermique spécifique et des simulations électrothermiques couplées.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Packaging — État et besoins</div>
+    <div class="card-sub">
+      Aucun packaging dédié aux composants diamant n'existe à ce jour (2019). Les quelques dispositifs packagés utilisent des solutions existantes :<br><br>
+      • <strong>MESFETs :</strong> Package métal-céramique standard, bonding Au, résine de moulage<br>
+      • <strong>Diodes Schottky :</strong> Résine silicone + couvercle hermétique acier inox<br><br>
+      <strong>Structure suggérée par les auteurs :</strong> Substrat diamant → Die attach → Cu → AlN/Al₂O₃ → Baseplate Cu → Heatsink. Réseau thermique équivalent SPICE : Rth_JC + Rth_CH + Rth_HA.<br><br>
+      <strong>Défis spécifiques au diamant :</strong><br>
+      1. <strong>Hautes températures (&gt;200°C pour 3 kV, &gt;175°C pour 10 kV) :</strong> Matériaux de die-attach, bonding wires et boîtiers doivent tenir — la plupart des solutions existantes sont limitées à 175°C<br>
+      2. <strong>Très hauts dV/dt et dI/dt :</strong> Inductances parasites des connexions doivent être minimisées<br>
+      3. <strong>Isolation haute tension :</strong> Nouvelles méthodes de passivation secondaire nécessaires<br>
+      4. <strong>CEM/EMI :</strong> Filtres spécifiques requis pour les dV/dt élevés
+    </div>
+  </div>
+</div>
+
+<div id="bench" class="section">
+  <p class="section-intro">Analyse système complète comparant diamant, 4H-SiC et GaN vertical pour des applications 1.2 kV et 10 kV, incluant les pertes totales, les surfaces actives, les densités de courant et les volumes de dissipateur.</p>
+
+  <div class="callout">La supériorité du diamant est principalement établie pour T_jonction &gt; 400–450 K, fréquences &gt;20 kHz et tensions &gt;3 kV. À 300 K et basse fréquence, SiC et GaN restent compétitifs.</div>
+
+  <div class="tab-row">
+    <button class="tab-btn active" onclick="showTab('bench','diode_comp')">Diodes : SBD vs PIN</button>
+    <button class="tab-btn" onclick="showTab('bench','sys_comp')">Comparaison système</button>
+    <button class="tab-btn" onclick="showTab('bench','cost')">Analyse coût</button>
+  </div>
+
+  <div class="tab-content active" data-tab="bench-diode_comp">
+    <div class="card">
+      <div class="card-title">Quand choisir SBD vs PIN — Analyse fréquence/tension</div>
+      <div class="card-sub">
+        L'analyse (Morisette-like) maximise la densité de courant JF à BV et fréquence fixées, en minimisant P_total = P_statique + P_dynamique.<br><br>
+        <strong>À 300 K :</strong><br>
+        • BV &lt;4 kV : SBD toujours meilleure (toute fréquence)<br>
+        • 4–20 kV et f&lt;10 kHz : PIN meilleure (modulation de conductivité compense la Vbi élevée)<br>
+        • BV &gt;20 kV et f&gt;10 kHz : SBD redevient meilleure (charges stockées PIN trop pénalisantes)<br><br>
+        <strong>À 450 K :</strong><br>
+        • La zone de supériorité du SBD s'étend<br>
+        • PIN meilleure seulement pour BV &gt;7 kV et f&lt;10 kHz<br><br>
+        <strong>Paramètre crucial pour la PIN :</strong> Durée de vie ambipolar τ optimale :<br>
+        • τ_opt(300 K) = 2.66 ns à f=20 kHz ; 1.17 ns à f=100 kHz<br>
+        • τ_opt(450 K) = 4.75 ns à f=20 kHz ; 2.10 ns à f=100 kHz<br>
+        • État de l'art τ : &lt;10 ns (besoin : &gt;100 ns pour modulation efficace !)<br><br>
+        <strong>Conclusion pratique :</strong> La SBD est le dispositif de prédilection pour toutes les applications actuelles. La PIN n'est pertinente qu'à très haute tension (&gt;7–10 kV) et basse fréquence.
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content" data-tab="bench-sys_comp">
+    <div class="card">
+      <div class="card-title">Synthèse des avantages et défis système (Table 15 du papier)</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Paramètre</th><th>400 K (Diamant vs GaN)</th><th>450 K (Diamant vs GaN)</th><th>500 K (Diamant vs GaN)</th></tr></thead>
+          <tbody>
+            <tr><td>Pertes totales</td><td>−29%</td><td>−19%</td><td>−41%</td></tr>
+            <tr><td>Surface active</td><td>−22%</td><td>−31%</td><td>−49%</td></tr>
+            <tr><td>Densité de courant</td><td>+17%</td><td>+20%</td><td>+40%</td></tr>
+            <tr><td>Densité pertes</td><td>+17%</td><td>+17%</td><td>+17%</td></tr>
+            <tr><td>Volume dissipateur</td><td>−41%</td><td>−19%</td><td>−41%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <div class="card-title">Résumé des avantages système du diamant</div>
+      <div class="card-sub">
+        <strong>Avantages confirmés :</strong><br>
+        1. Pertes semiconducteur totales réduites (3–4× vs SiC à 20 kHz, plus encore à 100 kHz)<br>
+        2. Surface active bien plus petite (facteur 7–10 vs SiC)<br>
+        3. Densité de courant très supérieure (200–500 A/cm² vs 27–59 pour SiC)<br>
+        4. Fréquence de commutation plus élevée possible à iso-pertes<br>
+        5. Température de jonction plus haute autorisée → dissipateur plus petit<br>
+        6. NTC : auto-régulation thermique favorable<br><br>
+        <strong>Défis système confirmés :</strong><br>
+        1. Densité de pertes (W/cm²) plus élevée → spreader thermique très efficace requis<br>
+        2. Surface active maximale limitée (wafers petits)<br>
+        3. Parallélisation difficile (NTC + dispersions process)<br>
+        4. Fiabilité et reproductibilité non démontrées long terme<br>
+        5. Pas de composant n-type → circuits complémentaires impossibles sans hétéro-intégration
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content" data-tab="bench-cost">
+    <div class="card">
+      <div class="card-title">Analyse du coût équivalent du substrat diamant</div>
+      <div class="card-sub">
+        <strong>Méthode :</strong> Trouver le coût maximum du substrat diamant 2.2 pouces pour être compétitif (même coût/ampère) avec les alternatives.<br><br>
+        <strong>Hypothèses :</strong> Yield 60%, surface active 90% du die, gross margin 50%.<br><br>
+        <strong>Pour application 1.2 kV / 50 A / 20 kHz :</strong><br>
+        • Surface optimale diamant : 0.25 cm² → die 0.28 cm² → 54 dies bons / substrat 25 cm²<br>
+        • Coût max substrat pour être compétitif vs SiC MOSFET : ~<strong>900 $</strong><br>
+        • Coût max substrat pour être compétitif vs Si IGBT : ~<strong>150 $</strong><br><br>
+        <strong>Pour application 6 kV / 10 A / 20 kHz :</strong><br>
+        • Coût max vs Si thyristor : ~<strong>1000–1200 $</strong><br>
+        • Coût max vs Si IGBT 6 kV : ~<strong>2700 $</strong><br><br>
+        <strong>Levier principal identifié :</strong> Réduire le Ron_spec (augmenter la densité de courant) est plus efficace économiquement qu'augmenter la taille du wafer. Un Ron_spec deux fois plus faible = densité de courant double = surface deux fois plus petite = deux fois plus de dies par wafer = coût acceptable double.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="roadmap" class="section">
+  <p class="section-intro">La feuille de route identifie 5 catégories de défis avec leur état actuel et les percées nécessaires. Le papier conclut sur l'horizon temporel et les conditions de la commercialisation.</p>
+
+  <div class="card">
+    <div class="card-title">Tableau de bord — État et objectifs (Table 15 du papier)</div>
+    <div style="margin-bottom:8px">
+      <div class="roadmap-item" style="font-weight:500;color:var(--color-text-secondary);font-size:12px;"><span>Défi</span><span>Statut actuel</span><span>Objectif / percée</span></div>
+      <div class="roadmap-item"><span class="rm-cat">Taille wafer</span><span class="rm-now">&lt;1 pouce</span><span class="rm-future">&gt;2 pouces monocristallin</span></div>
+      <div class="roadmap-item"><span class="rm-cat">Coût substrat</span><span class="rm-now">&gt;400 $/cm²</span><span class="rm-future">~900 $ / substrat 2.2" (vs SiC)</span></div>
+      <div class="roadmap-item"><span class="rm-cat">Défauts cristallins</span><span class="rm-now">10⁴–10⁶ cm⁻²</span><span class="rm-future">Réduction progressive avec la taille</span></div>
+      <div class="roadmap-item"><span class="rm-cat">Interface qualité</span><span class="rm-now">États/defects élevés</span><span class="rm-future">Recuit optimisé, nouvelles interfaces</span></div>
+      <div class="roadmap-item"><span class="rm-cat">Dopage</span><span class="rm-now">Bore (profond), P limité</span><span class="rm-future">Dopant n à faible énergie d'activation</span></div>
+      <div class="roadmap-item"><span class="rm-cat">FETs HV+courant</span><span class="rm-now">~2 kV latéral</span><span class="rm-future">&gt;10 kV, &gt;10 A, vertical</span></div>
+      <div class="roadmap-item"><span class="rm-cat">SBDs p-type</span><span class="rm-now">&gt;1 kV, &gt;5 A</span><span class="rm-future">&gt;10 kV, &gt;10 A + terminaison</span></div>
+      <div class="roadmap-item"><span class="rm-cat">FET n-type</span><span class="rm-now">Inexistant</span><span class="rm-future">Couches n basse résistivité</span></div>
+      <div class="roadmap-item"><span class="rm-cat">Durée de vie porteurs</span><span class="rm-now">&lt;10 ns</span><span class="rm-future">&gt;100 ns</span></div>
+      <div class="roadmap-item"><span class="rm-cat">Commutation rapide</span><span class="rm-now">Limitée aux diodes</span><span class="rm-future">&gt;100 V/ns</span></div>
+      <div class="roadmap-item"><span class="rm-cat">Packaging HT</span><span class="rm-now">Inexistant</span><span class="rm-future">Solution dédiée &gt;175°C / 10 kV</span></div>
+      <div class="roadmap-item"><span class="rm-cat">Fiabilité / vieillissement</span><span class="rm-now">Aucun test conduit</span><span class="rm-future">Standards dédiés, durée de vie estimée</span></div>
+      <div class="roadmap-item"><span class="rm-cat">Intégration</span><span class="rm-now">Logique uniquement</span><span class="rm-future">Gate driver intégré, passifs on-chip</span></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Vision à long terme : intégration hétérogène</div>
+      <div class="card-sub">
+        L'idée la plus originale du papier : intégrer le diamant non pas comme seul matériau mais comme <strong>plateforme d'intégration</strong> pour plusieurs semi-conducteurs.<br><br>
+        <strong>Concept (Figure 28) :</strong><br>
+        • Substrat diamant commun → meilleure dissipation thermique<br>
+        • HFET p-type diamant (2DHG) pour le transistor haute-côté<br>
+        • HEMT n-type GaN (2DEG) pour le transistor basse-côté<br>
+        • Isolement électrique entre les deux<br>
+        • Sources Kelvin intégrées pour minimiser les inductances parasites<br><br>
+        <strong>Avantages :</strong><br>
+        • Exploite la meilleure conductivité thermique du diamant<br>
+        • Fournit enfin un canal p-type haute performance (manquant dans GaN/SiC)<br>
+        • Convertisseur haute fréquence sans driver externe<br>
+        • Réduction des inductances parasites (intégration monolithique)
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Conclusion des auteurs</div>
+      <div class="card-sub">
+        Le potentiel supérieur du diamant est principalement valide pour :<br><br>
+        <span class="badge badge-success">T_jonction &gt; 450 K</span><br><br>
+        <span class="badge badge-success">Fréquence &gt; 20 kHz</span><br><br>
+        <span class="badge badge-success">Tension &gt; 3 kV</span><br><br>
+        <span class="badge badge-warning">Applications niche</span> haute puissance, fréquence, température<br><br>
+        <span class="badge badge-danger">Gestion thermique</span> complexe (NTC + haute densité pertes)<br><br>
+        La réduction du Ron_spec et l'augmentation de la densité de courant sont les <strong>priorités absolues</strong> pour la commercialisation. Plus que l'agrandissement des wafers, c'est la performance intrinsèque qui déterminera le coût compétitif.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn');
+  const map = {mat:0,comp:1,devices:2,fom:3,thermal:4,bench:5,roadmap:6};
+  btns[map[id]].classList.add('active');
+}
+
+function showTab(section, tabName) {
+  const secEl = document.getElementById(section);
+  secEl.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  secEl.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  const key = section + '-' + tabName;
+  const el = secEl.querySelector('[data-tab="' + key + '"]');
+  if (el) el.classList.add('active');
+  const btns = secEl.querySelectorAll('.tab-btn');
+  const tabBtnMap = {
+    mat: ['substrats','dopage','surface','mobilite','hetero'],
+    devices: ['diodes','mosfet','jfet','hfet','bjt','vac','term'],
+    bench: ['diode_comp','sys_comp','cost']
+  };
+  const idx = (tabBtnMap[section]||[]).indexOf(tabName);
+  if (idx >= 0 && btns[idx]) btns[idx].classList.add('active');
+}
+
+function toggleDevice(card) {
+  card.classList.toggle('open');
+}
+
+function renderBar(containerId, data) {
+  const max = Math.max(...data.map(d=>d.val));
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = data.map(d => `
+    <div class="bar-container">
+      <div class="bar-label"><span>${d.name}</span><span>${d.display}</span></div>
+      <div class="bar-track"><div class="bar-fill ${d.cls}" style="width:${Math.max(2,(d.val/max*100)).toFixed(1)}%"></div></div>
+    </div>
+  `).join('');
+}
+
+renderBar('bar-ec', [
+  {name:'Silicium',val:0.3,display:'0.3 MV/cm',cls:'bar-si'},
+  {name:'4H-SiC',val:2.8,display:'2.8 MV/cm',cls:'bar-sic'},
+  {name:'GaN',val:3.5,display:'3.5 MV/cm',cls:'bar-gan'},
+  {name:'Ga₂O₃',val:8,display:'8 MV/cm',cls:'bar-ga2o3'},
+  {name:'AlN',val:10,display:'10 MV/cm',cls:'bar-aln'},
+  {name:'Diamant',val:20,display:'7–20 MV/cm',cls:'bar-diam'},
+]);
+renderBar('bar-kth', [
+  {name:'Ga₂O₃',val:20,display:'~20 W/m·K',cls:'bar-ga2o3'},
+  {name:'GaN (sur Si)',val:100,display:'~100 W/m·K',cls:'bar-gan'},
+  {name:'Silicium',val:150,display:'150 W/m·K',cls:'bar-si'},
+  {name:'4H-SiC',val:370,display:'370 W/m·K',cls:'bar-sic'},
+  {name:'AlN',val:285,display:'253–319 W/m·K',cls:'bar-aln'},
+  {name:'Diamant',val:2400,display:'2200–2400 W/m·K',cls:'bar-diam'},
+]);
+renderBar('bar-muh', [
+  {name:'AlN',val:14,display:'14 cm²/V·s',cls:'bar-aln'},
+  {name:'GaN (bulk)',val:200,display:'&lt;200 cm²/V·s',cls:'bar-gan'},
+  {name:'4H-SiC',val:120,display:'120 cm²/V·s',cls:'bar-sic'},
+  {name:'Silicium',val:480,display:'480 cm²/V·s',cls:'bar-si'},
+  {name:'Diamant',val:2100,display:'2100 cm²/V·s',cls:'bar-diam'},
+]);
+renderBar('bar-eg', [
+  {name:'Silicium',val:1.1,display:'1.1 eV',cls:'bar-si'},
+  {name:'4H-SiC',val:3.3,display:'3.3 eV',cls:'bar-sic'},
+  {name:'GaN',val:3.4,display:'3.4 eV',cls:'bar-gan'},
+  {name:'Ga₂O₃',val:4.9,display:'4.9 eV',cls:'bar-ga2o3'},
+  {name:'Diamant',val:5.5,display:'5.5 eV',cls:'bar-diam'},
+  {name:'AlN',val:6.1,display:'6.1 eV',cls:'bar-aln'},
+]);
+renderBar('bfom-bars', [
+  {name:'Silicium (réf. = 1)',val:1,display:'1×',cls:'bar-si'},
+  {name:'4H-SiC',val:Math.round(1000/120*2.8**3/0.3**3)/1000*120/480*0.3**3,display:'~510×',cls:'bar-sic'},
+  {name:'GaN',val:700,display:'~700×',cls:'bar-gan'},
+  {name:'Ga₂O₃',val:3444,display:'~3400×',cls:'bar-ga2o3'},
+  {name:'Diamant (µ bulk)',val:23500,display:'~23000× (théorique)',cls:'bar-diam'},
+]);
+</script>
